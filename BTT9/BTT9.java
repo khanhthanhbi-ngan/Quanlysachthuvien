@@ -1,14 +1,12 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class BTT9 {
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner sc = Sach.sc;
 
-        ArrayList<SachGiaoKhoa> dsSGK = new ArrayList<>();
-        ArrayList<SachThamKhao> dsSTK = new ArrayList<>();
+        ArrayList<Sach> dsSach = new ArrayList<>();
 
         int chon;
 
@@ -22,78 +20,93 @@ public class BTT9 {
             System.out.println("6. Tong thanh tien sach tham khao");
             System.out.println("7. Trung binh don gia sach tham khao");
             System.out.println("8. Sach giao khoa cua nha xuat ban X");
+            System.out.println("9. Tong tien tat các sach");
             System.out.println("0. Thoat");
             System.out.print("Chon: ");
 
             chon = Integer.parseInt(sc.nextLine());   
             switch (chon) {
                 case 1:
-                    System.out.println("Nhap so sach giao khoa: ");
-                    int n = Integer.parseInt(sc.nextLine());
-
-                    for (int i = 0; i < n; i++) {
-                        System.out.println("Sach giao khoa thu " + (i + 1));
-                        SachGiaoKhoa s = new SachGiaoKhoa();
-                        s.Nhap();
-                        dsSGK.add(s);
-                    }
+                        Sach SGK = new SachGiaoKhoa();
+                        SGK.Nhap();
+                        dsSach.add(SGK);
+                    
                     break;
                     
                     case 2:
-                        System.out.print("Nhap so sach tham khao: ");
-                    int m = Integer.parseInt(sc.nextLine());
-
-                    for (int i = 0; i < m; i++) {
-                        System.out.println("Sach tham khao thu " + (i + 1));
-                        SachThamKhao s = new SachThamKhao();
-                        s.Nhap();
-                        dsSTK.add(s);
-                    }
+                        Sach STK = new SachThamKhao();
+                        STK.Nhap();
+                        dsSach.add(STK);
                     break;
                     case 3:
-                        for(SachGiaoKhoa s:dsSGK){
-                            s.xuat();
-                            System.out.println("----------------");
+                        for(Sach s:dsSach){
+                            if (s instanceof SachGiaoKhoa) {
+                             s.xuat();
+                             System.out.println("----------------");   
+                            }
                         }
                         break;
                         case 4:
-                            for(SachThamKhao s : dsSTK){
+                            for(Sach s : dsSach){
+                               if (s instanceof SachThamKhao) {
                                 s.xuat();
-                                System.out.println("----------------");
+                                System.out.println("----------------"); 
+                               }
                             }
                             break;
-                            case 5:
-                            double tongSGK = 0;
-                            for (SachGiaoKhoa s : dsSGK) 
-                                tongSGK += s.thanhTien();
-
-                            System.out.println("Tong thanh tien SGK: "+tongSGK);
-                            break;
-                            case 6:
-                                double tongstk = 0;
-                                for(SachThamKhao s : dsSTK)
-                                    tongstk += s.thanhTien();
-                                System.out.println("Tong thanh tien STK: "+tongstk);
-                                break;
-                            case 7:
-                                double tongDG = 0;
-                                for (SachThamKhao s : dsSTK) {
-                                tongDG += s.donGia;
-                                }
-                                if(dsSTK.size() == 0)
-                                    System.out.println("Chua co sach tham khao!");
-                                else
-                                    System.out.println("Trung binh don gia: "
-                                + tongDG / dsSTK.size());
-                                break;
-                                case 8:
-                                    for (SachGiaoKhoa s : dsSGK) {
-                                    if (s.getnhaXuatBan().equalsIgnoreCase("bo giao duc")) {
-                                        s.xuat();
-                                        System.out.println("----------------");
+                            case 5: {
+                                double tongSGK = 0;
+                                for (Sach s : dsSach) {
+                                    if (s instanceof SachGiaoKhoa) {
+                                        tongSGK += s.tinhThanhTien();
                                     }
                                 }
+                                System.out.println("Tong thanh tien SGK: " + tongSGK);
                                 break;
+                            }
+                            case 6: {
+                                double tongSTK = 0;
+                                for (Sach s : dsSach) {
+                                    if (s instanceof SachThamKhao) {
+                                        tongSTK += s.tinhThanhTien();
+                                    }
+                                }
+                                System.out.println("Tong thanh tien STK: " + tongSTK);
+                                break;
+                            }
+                            case 7: {
+                                double tongDG = 0;
+                                int demSTK = 0;
+                                for (Sach s : dsSach) {
+                                    if (s instanceof SachThamKhao) {
+                                        tongDG += s.getDonGia();
+                                        demSTK++;
+                                    }
+                                }
+                                if (demSTK == 0) {
+                                    System.out.println("Chua co sach tham khao!");
+                                } else {
+                                    System.out.println("Trung binh don gia: " + (tongDG / demSTK));
+                                }
+                                break;
+                            }
+                                case 8:
+                                    System.out.print("Nhap ten nha xuat ban X: ");
+                                    String nxbX = sc.nextLine();
+                                    for (Sach s : dsSach) {
+                                        if (s instanceof SachGiaoKhoa && s.getNhaXuatBan().equalsIgnoreCase(nxbX)) {
+                                            s.xuat();
+                                            System.out.println("----------------");
+                                        }
+                                    }
+                                    break;
+                                case 9:
+                                    double tong = 0;
+                                    for(Sach s : dsSach){
+                                        tong += s.tinhThanhTien();
+                                    }
+                                    System.out.println("Tong tien tat ca sach: " + tong);
+                                    break;
 
                             case 0:
                                 System.out.println("Ket thuc chuong trinh");

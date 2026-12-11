@@ -1,18 +1,23 @@
-import java.util.Scanner;
-
 public class SachGiaoKhoa extends Sach {
     protected String TinhTrang;
-    protected Scanner sc=new  Scanner(System.in);
+    public SachGiaoKhoa(){
+
+    }
+     public SachGiaoKhoa(String maSach, String ngayNhap, double donGia,
+                        int soLuong, String nhaXuatBan, String tinhTrang) {
+        super(maSach, ngayNhap, donGia, soLuong, nhaXuatBan);
+        this.TinhTrang = tinhTrang;
+    }
     @Override 
-    public  void  Nhap(){
+    public void Nhap(){
         super.Nhap();
 
         System.out.println("Tinh trang (moi/cu):");
         TinhTrang = sc.nextLine();
     }
     @Override 
-    public double thanhTien(){
-        if(TinhTrang.equalsIgnoreCase("moi"))
+    public double tinhThanhTien(){
+        if("moi".equalsIgnoreCase(TinhTrang))
             return soLuong*donGia;
         else
             return soLuong*donGia*0.5;
@@ -20,9 +25,6 @@ public class SachGiaoKhoa extends Sach {
     public void xuat(){
         super.xuat();
         System.out.println("Tinh trang:"+TinhTrang);
-        System.out.println("Thanh tien:"+thanhTien());
-    }
-    public String getnhaXuatBan(){
-        return  nhaXuatBan;
+        System.out.println("Thanh tien:"+tinhThanhTien());
     }
 }
